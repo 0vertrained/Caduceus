@@ -13,7 +13,7 @@ RUN npm run build
 # Build only: uv, from its publisher's image.
 FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
 
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:d13acb327aa77acf2752acea8c08456511a5b8142455cc2fe0f966b960bf64c6 AS python
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc AS python
 RUN apk add --no-cache python-3.13
 COPY --from=uv /uv /usr/local/bin/uv
 # Only the files uv.lock lists, each checked against its hash; a lock that no longer matches pyproject.toml stops the
@@ -28,7 +28,7 @@ COPY src ./src
 RUN uv sync --locked --no-editable \
  && uv pip uninstall --python /opt/venv/bin/python setuptools
 
-FROM cgr.dev/chainguard/wolfi-base:latest@sha256:d13acb327aa77acf2752acea8c08456511a5b8142455cc2fe0f966b960bf64c6
+FROM cgr.dev/chainguard/wolfi-base:latest@sha256:0832f44406b8c9adac5783a829e2cae1daa7a7f32f56e61135f13151995385fc
 # Tesseract reads faxed referrals inside the container: identifiable pages never go to an outside service.
 RUN apk add --no-cache python-3.13 tesseract tesseract-eng \
  && adduser -D -H -h /app -u 10001 caduceus \
