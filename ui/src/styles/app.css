@@ -632,6 +632,12 @@ mark { background: var(--mark); color: var(--ink); padding: 0.05em 0.15em; margi
 .attest__done { padding-top: var(--space-7); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 
 .signin { width: 100%; max-width: 640px; margin: 0 auto; padding: var(--space-7) var(--space-5); display: flex; flex-direction: column; gap: var(--space-5); }
+/* What the demo is and who built it, then the sign-in it leads to, ruled off from it */
+.about { display: flex; flex-direction: column; gap: var(--space-4); }
+.about__links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.signin__section { display: flex; flex-direction: column; gap: var(--space-4); border-top: 1px solid var(--rule);
+  padding-top: var(--space-5); }
+.starting__wait { display: flex; flex-direction: column; gap: var(--space-5); }
 .signin__list { display: flex; flex-direction: column; gap: var(--space-3); }
 .signin__user { justify-content: space-between; width: 100%; }
 .signin__role { font-weight: 400; }

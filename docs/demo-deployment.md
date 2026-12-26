@@ -15,7 +15,8 @@ browser gets its own copy of the cases (a random id it keeps and sends with ever
 never change what another sees. Copies are cloned in milliseconds from a seeded template, at most 60 are kept (the
 least recently used goes first), and each starts over after 6 hours or when its visitor asks. A banner on every page
 says the patients are synthetic and the day their records stop, which every case is checked as of: "an X-ray 8 weeks
-ago" is true of that day, not of the day someone opens the demo. A guided tour follows one case to the payer's approval, saying who to act as
+ago" is true of that day, not of the day someone opens the demo. The first screen says what Caduceus is and who built
+it, while the server starts and before anyone signs in. A guided tour follows one case to the payer's approval, saying who to act as
 at each step. The tour's phone link opens the same copy on another device. Drafts are written by a model on Ollama Cloud through the
 PHI router's de-identified route, and each case page shows exactly what was sent. The deploy records the model's
 replies into the image, so a cold start makes no calls; the running demo calls the model only for a request it has

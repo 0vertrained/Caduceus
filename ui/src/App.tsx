@@ -5,6 +5,7 @@ import {
   authConfig, CALLBACK_PATH, clearSession, hasSession, SESSION_ENDED, SIGNED_OUT_PATH, signOutEverywhere,
   type AuthConfig, type SignInNotice,
 } from "./auth";
+import { AboutDemo } from "./components/AboutDemo";
 import { DemoBanner } from "./components/DemoBanner";
 import { Header } from "./components/Header";
 import { AttestListPage, AttestPage } from "./pages/Attest";
@@ -229,8 +230,8 @@ const STARTUP_PATIENCE_MS = 75_000;
 const pause = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
 /** The API is taking a while to answer its first request: most likely starting up, so say so and wait with it.
- *  Where the roster is the sign-in, the wait is also the time to choose who to be: the choice is kept, and the
- *  page signs that person in when the API answers. */
+ *  Where the roster is the sign-in, the wait is also the time to say what this is and to choose who to be: the
+ *  choice is kept, and the page signs that person in when the API answers. */
 function Starting({ roster, chosen, onChoose }: {
   roster: boolean; chosen: string | null; onChoose: (user: string) => void;
 }) {
@@ -240,11 +241,15 @@ function Starting({ roster, chosen, onChoose }: {
   const name = chosen ? rosterName(chosen) : null;
   return (
     <div className="signin starting">
-      <h1 className="page-title">Starting Caduceus</h1>
-      <p className="lead" role="status">The server behind this demo stops when nobody is using it and starts again
-        on the first visit. That usually takes about ten seconds, and up to half a minute after a quiet day. The
-        page will carry on by itself.</p>
-      <div className="starting__bar" aria-hidden="true"><span /></div>
+      {roster && <AboutDemo />}
+      <section className={roster ? "signin__section" : "starting__wait"} aria-labelledby="starting">
+        {roster ? <h2 className="section-title" id="starting">Starting the demo</h2>
+          : <h1 className="page-title" id="starting">Starting Caduceus</h1>}
+        <p className={roster ? "support" : "lead"} role="status">The server behind this demo stops when nobody is using
+          it and starts again on the first visit. That usually takes about ten seconds, and up to half a minute after a
+          quiet day. The page will carry on by itself.</p>
+        <div className="starting__bar" aria-hidden="true"><span /></div>
+      </section>
       {roster && (
         <section className="starting__roster" aria-labelledby="starting-roster">
           <h2 className="section-title" id="starting-roster">While it starts, choose who to sign in as</h2>

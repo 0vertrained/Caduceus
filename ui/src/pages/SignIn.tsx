@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { finishSignIn, SignInProblem, startSignIn, type SignInNotice } from "../auth";
+import { AboutDemo } from "../components/AboutDemo";
 import { CheckCircle, Clock, Triangle } from "../components/Icons";
 import { useTitle } from "../hooks";
 
@@ -39,9 +40,12 @@ export function SignInPage({ onSignIn }: { onSignIn: (user: string) => void }) {
   useTitle("Sign in");
   return (
     <div className="signin">
-      <h1 className="page-title">Sign in</h1>
-      <p className="lead">{ROSTER_NOTE}</p>
-      <Roster onChoose={onSignIn} />
+      <AboutDemo />
+      <section className="signin__section" aria-labelledby="sign-in">
+        <h2 className="section-title" id="sign-in">Sign in to try it</h2>
+        <p className="support">Start as Dolores Montoya, who works the queue. {ROSTER_NOTE}</p>
+        <Roster onChoose={onSignIn} />
+      </section>
     </div>
   );
 }
