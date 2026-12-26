@@ -76,8 +76,10 @@ export function DemoBanner({ me, onSwitch }: { me: Me | null; onSwitch: (user: s
       <div className="demo-banner" role="region" aria-label="About this demo">
         <div className="demo-banner__inner">
           <p>
-            <strong>Public demo.</strong> Every patient here is synthetic. These cases are your own copy: sign in as
-            anyone, and they start over after {every(info.reset_every_hours)} or when you choose.
+            <strong>Public demo.</strong> Every patient here is synthetic{info.records_as_of
+              && `, and the records stop at ${info.records_as_of}, so cases are checked as of that day`}. These cases
+            are your own copy: sign in as anyone, and they start over after {every(info.reset_every_hours)} or when you
+            choose.
           </p>
           <div className="demo-banner__actions">
             {hidden && info.tour && (

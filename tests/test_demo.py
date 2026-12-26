@@ -44,6 +44,25 @@ def test_demo_uses_the_development_roster_and_says_it_is_a_demo(demo):
     assert info["demo"] is True and info["reset_every_hours"] == 6
 
 
+def test_a_check_says_the_day_its_record_stops(demo):
+    """The records stop in October and the demo does not: months on, "an X-ray 8 weeks ago" is true only as of that
+    day, so the banner and the case say which day it is."""
+    client, clock = demo
+    clock.advance(days=57)  # Christmas Day: that X-ray is now 115 days old, past the policy's 90
+    assert client.get("/api/demo", headers=A).json()["records_as_of"] == "October 28, 2026"
+    criteria = client.get("/api/cases/2026-1043", headers=DOLORES | A).json()["criteria"]
+    xray = next(r for r in criteria["results"] if r["id"] == "recent_xray")
+    assert xray["status"] == "met" and "8 weeks ago" in xray["explanation"]
+    assert criteria["as_of"] == "October 28, 2026"
+
+
+def test_on_the_day_the_records_stop_there_is_nothing_to_explain(demo):
+    client, clock = demo
+    clock.advance(days=-1)
+    assert client.get("/api/demo", headers=A).json()["records_as_of"] is None
+    assert client.get("/api/cases/2026-1043", headers=DOLORES | A).json()["criteria"]["as_of"] is None
+
+
 def test_reset_brings_back_a_clean_queue_but_not_more_than_once_a_minute(demo):
     client, clock = demo
     client.post("/api/cases/2026-1041/approve", headers=DOLORES)

@@ -99,6 +99,8 @@ its first result was right only half the time on unseen phrasing.
 [caduceusdemo.netlify.app](https://caduceusdemo.netlify.app/). The UI is served from Netlify and the API from
 Google Cloud Run, in a demo mode built for being public:
 - synthetic patients only, and a banner that says so
+- records that stop at October 28, 2026, and cases checked as of that day, so the evidence reads the same whenever the
+  demo is opened; the banner and each case say which day it is
 - each visitor gets their own copy of the cases, starting over after 6 hours
 - per-visitor rate limits
 - an API that answers only requests Netlify has signed

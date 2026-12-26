@@ -111,7 +111,9 @@ export async function api<T>(path: string, init: RequestInit = {}, as: "json" | 
 /** Whether this is the public demo, and when its cases go back to the start. */
 export type DemoInfo =
   | { demo: false }
-  | { demo: true; reset_every_hours: number; last_reset_at: string; next_reset_at: string; tour: Tour | null };
+  | { demo: true; reset_every_hours: number; last_reset_at: string; next_reset_at: string;
+      /** The day the synthetic records stop, once it has passed. */
+      records_as_of: string | null; tour: Tour | null };
 
 export interface Tour {
   step: number; steps: number; case_id: string;

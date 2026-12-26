@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import APIRouter, HTTPException
 
 from caduceus.api.dependencies import LiveDep, SignedIn
+from caduceus.api.sandboxes import Live
 from caduceus.tour import tour
+from caduceus.words import unless_today
 
 DEMO_RESET_COOLDOWN = timedelta(minutes=1)
 
@@ -22,7 +24,15 @@ def demo_info(live: LiveDep) -> dict:
     return {"demo": True, "reset_every_hours": live.reset_every.total_seconds() / 3600,
             "last_reset_at": live.last_reset.isoformat(),
             "next_reset_at": (live.last_reset + live.reset_every).isoformat(),
+            "records_as_of": records_as_of(live),
             "tour": tour(live.svc, live.presenter)}
+
+
+def records_as_of(live: Live) -> str | None:
+    """The day the synthetic records stop, which every case is checked as of, once that day has passed. A case started
+    from the EHR is read as of its own day, so the earliest is the dataset's."""
+    days = [date.fromisoformat(c.as_of) for c in live.svc.cases.all()]
+    return unless_today(min(days), live.now(), live.svc.tz) if days else None
 
 
 @router.post("/demo/reset")

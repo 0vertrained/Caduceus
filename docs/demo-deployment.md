@@ -14,7 +14,8 @@ In demo mode the API serves the 11 synthetic cases, and three showcase cases bui
 browser gets its own copy of the cases (a random id it keeps and sends with every request), so one visitor's clicks
 never change what another sees. Copies are cloned in milliseconds from a seeded template, at most 60 are kept (the
 least recently used goes first), and each starts over after 6 hours or when its visitor asks. A banner on every page
-says the patients are synthetic, and a guided tour follows one case to the payer's approval, saying who to act as
+says the patients are synthetic and the day their records stop, which every case is checked as of: "an X-ray 8 weeks
+ago" is true of that day, not of the day someone opens the demo. A guided tour follows one case to the payer's approval, saying who to act as
 at each step. The tour's phone link opens the same copy on another device. Drafts are written by a model on Ollama Cloud through the
 PHI router's de-identified route, and each case page shows exactly what was sent. The deploy records the model's
 replies into the image, so a cold start makes no calls; the running demo calls the model only for a request it has
