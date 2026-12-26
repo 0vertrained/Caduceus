@@ -67,8 +67,8 @@ function Provenance({ c }: { c: CaseView }) {
   return (
     <div className="provenance">
       <p>
-        Checked today at {c.criteria.checked_at} against the {c.criteria.version} version of the coverage policy for{" "}
-        {midSentence(c.criteria.title)}
+        Checked {c.criteria.checked_at}{c.criteria.as_of && `, on the record as it stood on ${c.criteria.as_of},`}{" "}
+        against the {c.criteria.version} version of the coverage policy for {midSentence(c.criteria.title)}
         {c.criteria.source ? (
           <>, compiled from Medicare’s{" "}
             {c.criteria.source.url ? (
@@ -80,7 +80,7 @@ function Provenance({ c }: { c: CaseView }) {
         marked met only when its evidence is found in the record.
       </p>
       {c.requirements && (c.requirements.matches ? (
-        <p>{c.payer.name} confirmed through its coverage-requirements service, at {c.requirements.checked_at}, that
+        <p>{c.payer.name} confirmed through its coverage-requirements service, {c.requirements.checked_at}, that
           this needs prior authorization under the same policy version approved here.</p>
       ) : (
         <p className="alert">{c.payer.name} publishes a different version of this policy than the one approved here.

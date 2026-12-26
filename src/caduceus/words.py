@@ -26,6 +26,11 @@ def moment(dt: datetime | str, now: datetime, tz: tzinfo) -> str:
     return f"{'today' if day == now.astimezone(tz).date() else long_date(day)} at {clock(dt, tz)}"
 
 
+def unless_today(day: date, now: datetime, tz: tzinfo) -> str | None:
+    """'October 28, 2026', or None when that is today: a day worth saying only when it is another one."""
+    return None if day == now.astimezone(tz).date() else long_date(day)
+
+
 def took(delta: timedelta) -> str:
     minutes = int(delta.total_seconds() // 60)
     if minutes < 1:

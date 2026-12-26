@@ -109,7 +109,8 @@ def test_a_returned_case_the_clinic_resubmits_is_prepared_again(env):  # noqa: F
     # Prepared afresh: checked again, a new draft, and what the record does not answer goes to the clinician again.
     assert case["state"] == "review" and case["returned_reason"] is None and case["undo"] is None
     assert case["status"]["key"] == "needs_clinician" and case["actions"]["can_request_attestation"]
-    assert case["criteria"]["checked_at"] == "1:05 pm" and case["draft"]["text"]
+    assert case["criteria"]["checked_at"] == "today at 1:05 pm" and case["draft"]["text"]
+    assert case["criteria"]["as_of"] == "October 28, 2026"  # the record stops the day before this test's clock
     actions = [e.action for e in svc.audit.events("2026-1043")]
     assert actions.index("case.resubmitted") < max(i for i, a in enumerate(actions) if a == "criteria.evaluated")
     q = client.get("/api/queue", headers=DOLORES).json()

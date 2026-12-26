@@ -167,7 +167,9 @@ export interface CaseView {
   due: Due;
   packet: { id: string; page: number; title: string }[];
   criteria: {
-    title: string; version: string; source_kind: string; checked_at: string | null;
+    title: string; version: string; source_kind: string;
+    /** When the check ran, in words, and the day the record was read as of when that is not today. */
+    checked_at: string | null; as_of: string | null;
     source: { document: string; title: string; url: string | null; retrieved: string | null } | null;
     counts: { met: number; unmet: number; unknown: number }; total: number; results: CriterionResult[];
   };

@@ -21,7 +21,7 @@ from caduceus.fhir.store import FhirStore, document_text, fax_image
 from caduceus.intake import fields_in_words
 from caduceus.payer import EXPEDITED_DECISION_HOURS, RULE_PLANS, STANDARD_DECISION_DAYS
 from caduceus.timeline import who
-from caduceus.words import clock, long_date, moment, took
+from caduceus.words import clock, long_date, moment, took, unless_today
 from caduceus.workflow import NOTE_LIMIT, REMIND_EVERY, UNDO_SECONDS, approve_blocked_reason
 
 __all__ = ["Presenter", "clock", "due", "long_date", "moment", "status", "summary_sentence", "took"]
@@ -276,7 +276,9 @@ class Presenter:
                          "source": cset.source.document and {
                              "document": cset.source.document, "title": cset.source.title, "url": cset.source.url,
                              "retrieved": long_date(cset.source.retrieved) if cset.source.retrieved else None},
-                         "checked_at": clock(case.checked_at, self.tz) if case.checked_at else None,
+                         "checked_at": moment(case.checked_at, now, self.tz) if case.checked_at else None,
+                         # The day the spans in the evidence count to ("8 weeks ago"), when that is not today.
+                         "as_of": unless_today(date.fromisoformat(case.as_of), now, self.tz),
                          "counts": counts, "total": total, "results": results},
             "draft": case.draft,
             "summary": summary_sentence(case, counts, total),
@@ -293,7 +295,7 @@ class Presenter:
             "payer_review": self.payer_review(case, now),
             "requirements": case.requirements and {
                 "matches": case.requirements.get("matches"), "plan_type": case.requirements.get("plan_type"),
-                "checked_at": clock(datetime.fromisoformat(case.requirements["checked_at"]), self.tz)},
+                "checked_at": moment(case.requirements["checked_at"], now, self.tz)},
             "read_only": read_only,
         } | ({"actions": {k: False if k.startswith("can_") else v for k, v in actions.items()},
               "summary": "Read only. Only a prior-authorization specialist can act on a case."}
