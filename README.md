@@ -11,6 +11,12 @@ are simulated: Humana and UnitedHealthcare appear by name for realism, but every
 theirs. The interesting parts are the ones a real deployment would be judged on: where PHI may go, how a decision
 can be audited, and whether the people who use it every day can.
 
+**Who built it.** I'm Rami. I spent nearly five years at Presbyterian Healthcare Services in New Mexico, working on the
+gap between a doctor ordering a referral and the patient getting an appointment: what the clinics needed from Epic,
+testing its upgrades, and training more than 600 staff. Then four years as a software engineer at JPMorgan Chase.
+Referrals are where prior authorization begins, and Caduceus is the tool I would have wanted beside that desk.
+[Portfolio](https://0vertrained.github.io) · [LinkedIn](https://www.linkedin.com/in/rami-m-2931099b)
+
 **[Try the live demo](https://caduceusdemo.netlify.app/)**. A guided tour follows one case from the referral to
 the payer's approval, through a clinician's attestation, the payer's question and the clinician's note, and says
 who to act as at each step. Your queue is your own copy, so nothing you do changes anyone else's. Then try the
