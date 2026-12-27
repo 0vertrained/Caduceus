@@ -6,7 +6,9 @@ from datetime import date
 
 import pytest
 
+from caduceus.deid import safe_harbor
 from caduceus.deid.safe_harbor import (
+    DeidentificationFailed,
     DeidResult,
     PatientContext,
     SafeHarborDeidentifier,
@@ -103,7 +105,7 @@ def test_short_signing_key_rejected():
 def test_stamp_covers_exact_text(deid):
     result = DeidResult("[NAME_1] has back pain.", {}, {})  # type: ignore[arg-type]
     stamped = deid.stamp(result)
-    assert stamped.stamp.text_sha256 and stamped.stamp.policy == "safe-harbor/1"
+    assert stamped.stamp.text_sha256 and stamped.stamp.policy == "safe-harbor/2"
 
 
 def test_a_labelled_record_number_needs_a_digit_so_prose_after_a_label_survives():
@@ -131,3 +133,74 @@ def test_the_fixed_text_prompts_are_built_from_loses_nothing():
     deid = SafeHarborDeidentifier(b"k" * 32)
     removed = {t: dict(out.removed) for t in texts if (out := deid.deidentify(t, PatientContext(names=[]))).removed}
     assert removed == {}
+
+
+ANA = PatientContext(names=["Ana María Muñoz-Baca", "Linh Ng"], birth_date=date(1948, 11, 2), city="Española",
+                     address_lines=["1126 Paseo Real Unit 7"], postal_code="87532", phones=["(505) 555-0182"],
+                     record_numbers=["MV-204417", "999-84-5196"])
+
+
+@pytest.mark.parametrize("text,sent", [
+    ("[Munoz] walks with a cane.", "[[NAME_1]] walks with a cane."),
+    ("BACA_ana_knee", "[NAME_1]_[NAME_2]_knee"),
+    ("Mun\u0303oz, Mu\u00adñoz, MUÑOZ", "[NAME_1], [NAME_1], [NAME_1]"),
+    ("Spelled M-U-Ñ-O-Z.", "Spelled [NAME_1]."),
+    ("Ms. Ng takes 5 ng, NG by mouth", "Ms. [NAME_1] takes 5 ng, [NAME_1] by mouth"),
+    ("Lives in Espanola, on Paseo Real.", "Lives in [CITY_1], on [ADDRESS_1]."),
+    ("At 1126 Paseo Real until 2024", "At [ADDRESS_1] until 2024"),
+    ("Cell 5055550182, or 555-0182", "Cell [PHONE_1], or [PHONE_2]"),
+    ("MV204417, 204417, 999 84 5196", "[RECORD_NUMBER_2], [RECORD_NUMBER_3], [RECORD_NUMBER_1]"),
+])
+def test_what_the_chart_knows_goes_however_it_is_written(deid, text, sent):
+    assert deid.deidentify(text, ANA).text == sent
+
+
+@pytest.mark.parametrize("text", [
+    "11-2-1948", "11.2.48", "11–2–1948", "2 November 1948", "2-Nov-1948", "02NOV1948", "the 2nd of November, 1948",
+    "1948/11/02", "19481102", "November 1948", "Nov ’48", "11/1948", "in November", "since May", "on 11/2",
+])
+def test_dates_go_in_every_order_people_write_them(deid, text):
+    out = deid.deidentify(f"Seen {text}.", PatientContext()).text
+    assert out.startswith("Seen ") and "[DATE_1]" in out or "[RECORD_NUMBER_1]" in out
+    assert "Nov" not in out and "NOV" not in out and "11" not in out and "May" not in out
+
+
+@pytest.mark.parametrize("text", ["93 y.o. woman", "93-yr-old woman", "93yo woman", "ninety-three years old", "aged 93",
+                                  "a hundred and one years old", "Age: 104"])
+def test_an_age_over_89_goes_however_it_is_said(deid, text):
+    out = deid.deidentify(text, PatientContext()).text
+    assert "90 or older" in out and not any(c in out for c in "3414") and "ninety" not in out and "hundred" not in out
+
+
+@pytest.mark.parametrize("text", [
+    "BP 120/80, pulse 72, SpO2 93% on room air, temp 98.6 F",
+    "Strength 4/5 on the left. Pain went from 8/10 to 3/10 after 6 weeks.",
+    "Naproxen 500-1000 mg twice a day. Walks 2000-3000 steps, 2 blocks down the street.",
+    "L4-5 and L5-S1 degeneration, C5/6 fusion in 2019, grade 4. May need a replacement.",
+    "CPT 72148, CPT72148, HCPCS E0601, PT 97110, ICD-10 M54.50, LCD L36007, NCD 240.4",
+    "He may 4 nights out of 7 stop breathing. Flexion 95 degrees, weight 93 kg.",
+    "The policy is 12-week therapy first. Group 1 diabetic. Serial X-rays, 3-view. Chart reviewed.",
+    "Platelets 250000, WBC 12,000, 40 mg/0.4 mL daily, dilution 1:1000",
+    "72-year-old man, 89 years old next year, seen by Dr. Ana Reyes. Do not repeat the injection.",
+])
+def test_clinical_words_and_numbers_are_nobodys_identifiers(deid, text):
+    assert deid.deidentify(text, PatientContext(names=["Kim Do"])).text == text
+
+
+def test_the_check_does_not_share_a_mistake_with_the_patterns(deid, monkeypatch):
+    """Until safe-harbor/2 it looked with the patterns' own rule, and passed the name in brackets that they had left."""
+    monkeypatch.setattr(safe_harbor, "_patterns", lambda category, value: [])
+    for text in ("[Muñoz]", "ana_munoz", "MV 204417", "ESPANOLA", "Ng"):
+        with pytest.raises(DeidentificationFailed):
+            deid.deidentify(text, ANA)
+
+
+def test_two_names_as_long_as_each_other_keep_the_charts_order():
+    ctx = PatientContext(names=["Ruth Hale", "Dora Hale"])
+    assert [v for _, v in ctx.known_values()] == ["Ruth Hale", "Dora Hale", "Ruth", "Hale", "Dora"]
+
+
+def test_a_token_inside_what_another_took_out_is_filled_in_too(deid):
+    text = "Sent to portal.example.org/munoz/knee for Ana."
+    out = deid.deidentify(text, ANA)
+    assert out.text == "Sent to [URL_1] for [NAME_2]." and reidentify(out.text, out.token_map) == text
