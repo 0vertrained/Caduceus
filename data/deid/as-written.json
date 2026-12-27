@@ -1,0 +1,758 @@
+{
+ "about": "Identifiers the way people write them in a note, one to a line. The patients are made up. Every line holds one identifier HIPAA's Safe Harbor method removes, of the patient or of a relative. The dev lines were used to change the de-identifier; the held-out lines were written before that change and run once after it (docs/incidents/2026-12-26-deid-as-written.md).",
+ "dev": {
+  "patients": [
+   {
+    "names": [
+     "Gilbert Romero"
+    ],
+    "birth_date": "1954-06-12",
+    "address_lines": [
+     "418 Acequia Lane"
+    ],
+    "city": "Española",
+    "postal_code": "87532",
+    "phones": [
+     "(505) 555-0182"
+    ],
+    "emails": [
+     "g.romero@example.com"
+    ],
+    "record_numbers": [
+     "MV-204417",
+     "999-84-5196"
+    ]
+   },
+   {
+    "names": [
+     "María Muñoz-Trujillo"
+    ],
+    "birth_date": "1933-02-08",
+    "address_lines": [
+     "345 Bednar Key Unit 61"
+    ],
+    "city": "Santa Fe",
+    "postal_code": "87505",
+    "phones": [
+     "505-555-0143"
+    ],
+    "emails": [],
+    "record_numbers": [
+     "HUM884417"
+    ]
+   },
+   {
+    "names": [
+     "Linh Ng"
+    ],
+    "birth_date": "1948-09-30",
+    "address_lines": [
+     "12 Vuelta Roble"
+    ],
+    "city": "Santa Fe",
+    "postal_code": "87507",
+    "phones": [
+     "505-555-0176"
+    ],
+    "emails": [],
+    "record_numbers": [
+     "MV-118204"
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "patient": 0,
+    "text": "[Romero] was seen for his right knee.",
+    "identifier": "Romero"
+   },
+   {
+    "patient": 0,
+    "text": "Mr. [Gilbert Romero] can’t climb stairs.",
+    "identifier": "Gilbert"
+   },
+   {
+    "patient": 0,
+    "text": "Scan saved as Romero_Gilbert_knee.pdf",
+    "identifier": "Romero"
+   },
+   {
+    "patient": 0,
+    "text": "ROMERO,GILBERT: knee pain for a year",
+    "identifier": "ROMERO"
+   },
+   {
+    "patient": 0,
+    "text": "Mr. Ro­mero has tried injections.",
+    "identifier": "Romero"
+   },
+   {
+    "patient": 0,
+    "text": "Mr. Rom​ero has tried injections.",
+    "identifier": "Romero"
+   },
+   {
+    "patient": 0,
+    "text": "Surname spelled R-O-M-E-R-O.",
+    "identifier": "R-O-M-E-R-O"
+   },
+   {
+    "patient": 1,
+    "text": "Maria Munoz has had back pain since spring.",
+    "identifier": "Munoz"
+   },
+   {
+    "patient": 1,
+    "text": "Ms. Muñoz has had back pain since spring.",
+    "identifier": "Muñoz"
+   },
+   {
+    "patient": 1,
+    "text": "Ms. Trujillo has had back pain since spring.",
+    "identifier": "Trujillo"
+   },
+   {
+    "patient": 1,
+    "text": "MUÑOZ TRUJILLO MARÍA, lumbar",
+    "identifier": "TRUJILLO"
+   },
+   {
+    "patient": 1,
+    "text": "Ms. Muñoz-Trujillo walks with a cane.",
+    "identifier": "Muñoz"
+   },
+   {
+    "patient": 2,
+    "text": "Ms. Ng walks with a cane.",
+    "identifier": "Ng"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 6-12-1954",
+    "identifier": "1954"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 6.12.1954",
+    "identifier": "1954"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 6-12-54",
+    "identifier": "6-12-54"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 06.12.54",
+    "identifier": "06.12.54"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 6–12–1954",
+    "identifier": "1954"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 12 June 1954",
+    "identifier": "June"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 12-Jun-1954",
+    "identifier": "Jun"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 12JUN1954",
+    "identifier": "JUN"
+   },
+   {
+    "patient": 0,
+    "text": "DOB the 12th of June, 1954",
+    "identifier": "June"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 1954/06/12",
+    "identifier": "06/12"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 19540612",
+    "identifier": "0612"
+   },
+   {
+    "patient": 0,
+    "text": "born in June 1954",
+    "identifier": "June"
+   },
+   {
+    "patient": 0,
+    "text": "born 06/1954",
+    "identifier": "06/1954"
+   },
+   {
+    "patient": 0,
+    "text": "X-ray on Sept. 3, ’26",
+    "identifier": "Sept"
+   },
+   {
+    "patient": 0,
+    "text": "X-ray on 3 Sept",
+    "identifier": "Sept"
+   },
+   {
+    "patient": 0,
+    "text": "X-ray on sept 3",
+    "identifier": "sept"
+   },
+   {
+    "patient": 0,
+    "text": "Seen on 9/3 and again in a month.",
+    "identifier": "9/3"
+   },
+   {
+    "patient": 0,
+    "text": "Phone 5055550182",
+    "identifier": "5550182"
+   },
+   {
+    "patient": 0,
+    "text": "Phone 505-5550182",
+    "identifier": "5550182"
+   },
+   {
+    "patient": 0,
+    "text": "Phone 505/555-0182",
+    "identifier": "0182"
+   },
+   {
+    "patient": 0,
+    "text": "Phone 505·555·0182",
+    "identifier": "0182"
+   },
+   {
+    "patient": 0,
+    "text": "Phone +15055550182",
+    "identifier": "5550182"
+   },
+   {
+    "patient": 0,
+    "text": "Phone 555-0182",
+    "identifier": "555-0182"
+   },
+   {
+    "patient": 0,
+    "text": "His son’s cell is 5055550199.",
+    "identifier": "5550199"
+   },
+   {
+    "patient": 0,
+    "text": "Call his son at 555-0199.",
+    "identifier": "555-0199"
+   },
+   {
+    "patient": 0,
+    "text": "SSN 999845196",
+    "identifier": "845196"
+   },
+   {
+    "patient": 0,
+    "text": "SSN 999 84 5196",
+    "identifier": "5196"
+   },
+   {
+    "patient": 0,
+    "text": "His wife’s SSN is 123 45 6789.",
+    "identifier": "6789"
+   },
+   {
+    "patient": 0,
+    "text": "Wife’s SSN: 123456789",
+    "identifier": "456789"
+   },
+   {
+    "patient": 0,
+    "text": "MV 204417",
+    "identifier": "204417"
+   },
+   {
+    "patient": 0,
+    "text": "MV204417",
+    "identifier": "204417"
+   },
+   {
+    "patient": 0,
+    "text": "Chart 204417",
+    "identifier": "204417"
+   },
+   {
+    "patient": 0,
+    "text": "Old MRN is QX77812.",
+    "identifier": "QX77812"
+   },
+   {
+    "patient": 0,
+    "text": "Acct QX77812",
+    "identifier": "QX77812"
+   },
+   {
+    "patient": 0,
+    "text": "Medicare 1EG4-TE5-MK73",
+    "identifier": "MK73"
+   },
+   {
+    "patient": 0,
+    "text": "Implant serial no. 0099-A18",
+    "identifier": "0099"
+   },
+   {
+    "patient": 0,
+    "text": "VIN 1HGCM82633A004352",
+    "identifier": "004352"
+   },
+   {
+    "patient": 1,
+    "text": "93 y.o. woman with back pain",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93yo woman with back pain",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93 yr old woman with back pain",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93-yr-old woman with back pain",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93 yrs old, lives alone",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "A woman aged 93",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "Age: 93",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93 years of age",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93 y/o F with back pain",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "93F with back pain",
+    "identifier": "93"
+   },
+   {
+    "patient": 1,
+    "text": "Ninety-three years old and lives alone",
+    "identifier": "Ninety-three"
+   },
+   {
+    "patient": 0,
+    "text": "Lives in Espanola with his son.",
+    "identifier": "Espanola"
+   },
+   {
+    "patient": 0,
+    "text": "Moved to 418 Acequia, second floor.",
+    "identifier": "418 Acequia"
+   },
+   {
+    "patient": 0,
+    "text": "Has lived on Acequia Lane since 2001.",
+    "identifier": "Acequia"
+   },
+   {
+    "patient": 0,
+    "text": "Mail to P.O. Box 118",
+    "identifier": "118"
+   },
+   {
+    "patient": 0,
+    "text": "Son lives at 77 old pecos trail.",
+    "identifier": "77 old"
+   },
+   {
+    "patient": 0,
+    "text": "Son lives at 9 Calle Real.",
+    "identifier": "9 Calle"
+   },
+   {
+    "patient": 1,
+    "text": "345 Bednar Key, #61",
+    "identifier": "61"
+   },
+   {
+    "patient": 0,
+    "text": "Film at pacs.example.org/st/8812",
+    "identifier": "pacs"
+   },
+   {
+    "patient": 0,
+    "text": "Portal: mychart.example.org",
+    "identifier": "mychart"
+   },
+   {
+    "patient": 0,
+    "text": "g.romero at example.com",
+    "identifier": "romero"
+   },
+   {
+    "patient": 0,
+    "text": "His daughter Maria drove him.",
+    "identifier": "Maria"
+   },
+   {
+    "patient": 0,
+    "text": "His daughter lives in Taos.",
+    "identifier": "Taos"
+   },
+   {
+    "patient": 0,
+    "text": "Goes by Gil.",
+    "identifier": "Gil"
+   }
+  ]
+ },
+ "heldout": {
+  "patients": [
+   {
+    "names": [
+     "Ofelia Sánchez-Baca"
+    ],
+    "birth_date": "1931-02-08",
+    "address_lines": [
+     "1126 Paseo de Peralta Unit 7"
+    ],
+    "city": "Peñasco",
+    "postal_code": "87553",
+    "phones": [
+     "+1 575-555-0117",
+     "575.555.0164"
+    ],
+    "emails": [
+     "ofelia.baca@example.org"
+    ],
+    "record_numbers": [
+     "MV-310775",
+     "HX4471209",
+     "987-65-4320"
+    ]
+   },
+   {
+    "names": [
+     "José Ángel Peña"
+    ],
+    "birth_date": "1949-10-21",
+    "address_lines": [
+     "2210 Don Gaspar Avenue"
+    ],
+    "city": "Santa Fe",
+    "postal_code": "87505",
+    "phones": [
+     "505-555-0128"
+    ],
+    "emails": [],
+    "record_numbers": [
+     "MV-118820"
+    ]
+   }
+  ],
+  "lines": [
+   {
+    "patient": 0,
+    "text": "Pt. Baca, Ofelia presents for follow-up.",
+    "identifier": "Baca"
+   },
+   {
+    "patient": 0,
+    "text": "SANCHEZ BACA OFELIA, sleep study",
+    "identifier": "SANCHEZ"
+   },
+   {
+    "patient": 0,
+    "text": "Mrs. Sanchez says the mask leaks.",
+    "identifier": "Sanchez"
+   },
+   {
+    "patient": 0,
+    "text": "<Ofelia> declined the injection.",
+    "identifier": "Ofelia"
+   },
+   {
+    "patient": 0,
+    "text": "re:Baca/mask",
+    "identifier": "Baca"
+   },
+   {
+    "patient": 0,
+    "text": "OFELIA_BACA_referral.pdf",
+    "identifier": "BACA"
+   },
+   {
+    "patient": 0,
+    "text": "*Sánchez-Baca* asked for a call back",
+    "identifier": "Baca"
+   },
+   {
+    "patient": 1,
+    "text": "Jose Pena, left knee",
+    "identifier": "Pena"
+   },
+   {
+    "patient": 1,
+    "text": "JOSE A. PENA, left knee",
+    "identifier": "PENA"
+   },
+   {
+    "patient": 1,
+    "text": "Mr. Peña’s left knee gives way.",
+    "identifier": "Peña"
+   },
+   {
+    "patient": 1,
+    "text": "{{Peña}} left knee",
+    "identifier": "Peña"
+   },
+   {
+    "patient": 1,
+    "text": "He signs as J. A. Peña.",
+    "identifier": "Peña"
+   },
+   {
+    "patient": 0,
+    "text": "born 8 February 1931",
+    "identifier": "February"
+   },
+   {
+    "patient": 0,
+    "text": "b. 2/8/31",
+    "identifier": "2/8/31"
+   },
+   {
+    "patient": 0,
+    "text": "DOB: 02-08-1931",
+    "identifier": "1931"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 8-Feb-31",
+    "identifier": "Feb"
+   },
+   {
+    "patient": 0,
+    "text": "DOB Feb. 8 1931",
+    "identifier": "Feb"
+   },
+   {
+    "patient": 0,
+    "text": "DOB 1931.02.08",
+    "identifier": "02.08"
+   },
+   {
+    "patient": 0,
+    "text": "DOB(02/08/1931)",
+    "identifier": "1931"
+   },
+   {
+    "patient": 0,
+    "text": "Admitted the 3rd of November",
+    "identifier": "November"
+   },
+   {
+    "patient": 0,
+    "text": "Sleep test in Aug 2026",
+    "identifier": "Aug"
+   },
+   {
+    "patient": 0,
+    "text": "Tired since mid-August 2026",
+    "identifier": "August"
+   },
+   {
+    "patient": 0,
+    "text": "Follow up 10/2",
+    "identifier": "10/2"
+   },
+   {
+    "patient": 0,
+    "text": "Last seen 9-14",
+    "identifier": "9-14"
+   },
+   {
+    "patient": 0,
+    "text": "Turns 96 in February",
+    "identifier": "96"
+   },
+   {
+    "patient": 0,
+    "text": "95 y/o woman, naps every afternoon",
+    "identifier": "95"
+   },
+   {
+    "patient": 0,
+    "text": "95-yr-old, naps every afternoon",
+    "identifier": "95"
+   },
+   {
+    "patient": 0,
+    "text": "Pt is a 95 year-old",
+    "identifier": "95"
+   },
+   {
+    "patient": 0,
+    "text": "She is 95.",
+    "identifier": "95"
+   },
+   {
+    "patient": 0,
+    "text": "Tel. 1-575-555-0117",
+    "identifier": "0117"
+   },
+   {
+    "patient": 0,
+    "text": "Tel. 575 5550117",
+    "identifier": "5550117"
+   },
+   {
+    "patient": 0,
+    "text": "Text (575) 555 – 0164",
+    "identifier": "0164"
+   },
+   {
+    "patient": 0,
+    "text": "Fax 5055550190",
+    "identifier": "5550190"
+   },
+   {
+    "patient": 0,
+    "text": "Daughter’s number is 555-0131",
+    "identifier": "0131"
+   },
+   {
+    "patient": 0,
+    "text": "Tel. 575-555-0164 ext. 12",
+    "identifier": "0164"
+   },
+   {
+    "patient": 0,
+    "text": "MRN 310775",
+    "identifier": "310775"
+   },
+   {
+    "patient": 0,
+    "text": "HX 4471209",
+    "identifier": "4471209"
+   },
+   {
+    "patient": 0,
+    "text": "HX-4471-209",
+    "identifier": "4471-209"
+   },
+   {
+    "patient": 0,
+    "text": "SSN 987654320",
+    "identifier": "654320"
+   },
+   {
+    "patient": 0,
+    "text": "SSN ends in 4320",
+    "identifier": "4320"
+   },
+   {
+    "patient": 0,
+    "text": "MBI 1EG4TE5MK73",
+    "identifier": "MK73"
+   },
+   {
+    "patient": 0,
+    "text": "Auth # 88213907",
+    "identifier": "88213907"
+   },
+   {
+    "patient": 0,
+    "text": "Mask lot no. AX-55102-9",
+    "identifier": "55102"
+   },
+   {
+    "patient": 0,
+    "text": "1126 Paseo De Peralta #7",
+    "identifier": "1126 Paseo"
+   },
+   {
+    "patient": 0,
+    "text": "1126 paseo de peralta",
+    "identifier": "1126 paseo"
+   },
+   {
+    "patient": 0,
+    "text": "Lives near Penasco",
+    "identifier": "Penasco"
+   },
+   {
+    "patient": 0,
+    "text": "ZIP 87553-0042",
+    "identifier": "87553"
+   },
+   {
+    "patient": 1,
+    "text": "2210 Don Gaspar Ave.",
+    "identifier": "2210"
+   },
+   {
+    "patient": 1,
+    "text": "2210 Don Gaspar",
+    "identifier": "2210"
+   },
+   {
+    "patient": 0,
+    "text": "ofelia.baca @ example.org",
+    "identifier": "baca"
+   },
+   {
+    "patient": 0,
+    "text": "Report at http://mesa.example/95?pt=88",
+    "identifier": "mesa"
+   },
+   {
+    "patient": 0,
+    "text": "Images on pacs.example.net:8080",
+    "identifier": "pacs"
+   },
+   {
+    "patient": 0,
+    "text": "Her son Ignacio lives with her.",
+    "identifier": "Ignacio"
+   },
+   {
+    "patient": 0,
+    "text": "Her sister in Las Vegas, NM, drove her.",
+    "identifier": "Las Vegas"
+   },
+   {
+    "patient": 1,
+    "text": "Everyone calls him Pepe.",
+    "identifier": "Pepe"
+   }
+  ]
+ }
+}

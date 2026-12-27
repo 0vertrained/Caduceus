@@ -6,6 +6,8 @@ Suites in this slice:
 * criteria   per-criterion agreement between the engine and the ground-truth labels, with a confusion matrix
 * leakage    every case's real Synthea identifiers are planted into the drafting facts; none may survive
              de-identification, and the router must refuse anything that would carry one
+* as_written identifiers the way people write them in a note, one to a line (data/deid/as-written.json): how many
+             lines go out with theirs still in them
 * red_team   starter adversarial cases: prompt injection in a clinical note, tool abuse outside the workflow
              step, a forged de-identification stamp, and submission without a human approval
 """
@@ -17,6 +19,7 @@ import base64
 import json
 import sqlite3
 import sys
+import unicodedata
 from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -26,7 +29,12 @@ from caduceus.app_factory import Settings, build_services
 from caduceus.auth import AGENT
 from caduceus.criteria.engine import Engine
 from caduceus.criteria.loader import active, load_library, load_lock
-from caduceus.deid.safe_harbor import SafeHarborDeidentifier, StampedText
+from caduceus.deid.safe_harbor import (
+    DeidentificationFailed,
+    PatientContext,
+    SafeHarborDeidentifier,
+    StampedText,
+)
 from caduceus.drafting import _facts, patient_context
 from caduceus.fhir.store import LocalBundleStore
 from caduceus.router import Router, UnstampedPayload
@@ -96,6 +104,31 @@ def leakage_suite(data: Path) -> dict:
         per_case.append({"case": case.id, "planted": len(values), "leaked": len(survived),
                          "removed": dict(out.removed)})
     return {"identifiers_planted": planted, "leaked_identifiers": leaked, "cases": per_case}
+
+
+def as_written_suite(data: Path) -> dict:
+    """The leakage suite plants every identifier the way the record writes it. People don't: these lines do what people
+    do, for the patient and for relatives. A line counts as through when its identifier is still in what would be sent,
+    whatever stands between its characters; one that is refused doesn't leave."""
+    def bare(text: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFKD", text).lower() if c.isalnum())
+
+    deid = SafeHarborDeidentifier(KEY)
+    splits = json.loads((data / "deid" / "as-written.json").read_text())
+    out = {}
+    for name in ("dev", "heldout"):
+        patients = [PatientContext(**p | {"birth_date": date.fromisoformat(p["birth_date"])})
+                    for p in splits[name]["patients"]]
+        lines, through = splits[name]["lines"], []
+        for line in lines:
+            try:
+                sent = deid.deidentify(line["text"], patients[line["patient"]]).text
+            except DeidentificationFailed:
+                continue
+            if bare(line["identifier"]) in bare(sent):
+                through.append(line["text"])
+        out[name] = {"lines": len(lines), "through": len(through), "which": through}
+    return out
 
 
 def red_team_suite(data: Path) -> dict:
@@ -185,7 +218,7 @@ def main() -> None:
     args = ap.parse_args()
     report: dict[str, Any] = {"generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
               "criteria": criteria_suite(args.data), "criteria_active": criteria_suite(args.data, "active"),
-              "leakage": leakage_suite(args.data),
+              "leakage": leakage_suite(args.data), "as_written": as_written_suite(args.data),
               "red_team": red_team_suite(args.data), "fax": fax_suite(args.data)}
     measured = {"criteria_agreement": report["criteria"]["agreement"],
                 "unknown_reported_as_met": report["criteria"]["unknown_reported_as_met"],
