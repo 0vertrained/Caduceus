@@ -1,0 +1,29 @@
+{
+ "policy": "safe-harbor/2",
+ "dev": {
+  "lines": 74,
+  "through": 6,
+  "which": [
+   "93F with back pain",
+   "Son lives at 77 old pecos trail.",
+   "345 Bednar Key, #61",
+   "His daughter Maria drove him.",
+   "His daughter lives in Taos.",
+   "Goes by Gil."
+  ]
+ },
+ "heldout": {
+  "lines": 55,
+  "through": 8,
+  "which": [
+   "Follow up 10/2",
+   "Last seen 9-14",
+   "Turns 96 in February",
+   "She is 95.",
+   "SSN ends in 4320",
+   "Her son Ignacio lives with her.",
+   "Her sister in Las Vegas, NM, drove her.",
+   "Everyone calls him Pepe."
+  ]
+ }
+}

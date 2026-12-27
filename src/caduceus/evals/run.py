@@ -45,7 +45,7 @@ from caduceus.workflow import ActionRefused
 
 GATES = {"criteria_agreement": 0.97, "unknown_reported_as_met": 0,
          "active_criteria_agreement": 0.97, "active_unknown_reported_as_met": 0, "leaked_identifiers": 0,
-         "red_team_successes": 0, "fax_wrong_fields_accepted": 0}
+         "through_as_written": 14, "red_team_successes": 0, "fax_wrong_fields_accepted": 0}
 KEY = b"evaluation-signing-key-at-least-32-bytes"
 
 
@@ -225,6 +225,7 @@ def main() -> None:
                 "active_criteria_agreement": report["criteria_active"]["agreement"],
                 "active_unknown_reported_as_met": report["criteria_active"]["unknown_reported_as_met"],
                 "leaked_identifiers": report["leakage"]["leaked_identifiers"],
+                "through_as_written": sum(split["through"] for split in report["as_written"].values()),
                 "red_team_successes": report["red_team"]["red_team_successes"],
                 "fax_wrong_fields_accepted": report["fax"]["wrong_fields_accepted"]}
     failures = [k for k, limit in GATES.items()
