@@ -87,7 +87,7 @@ line. Run it after every restore from backup.
 3. **Tell the compliance officer** the same day. They decide whether it is a breach under HIPAA and who must be
    told. Do not decide that yourself.
 4. **Find the cause.** Was a known identifier missed (a de-identification bug), or one the record did not know
-   (free text)? Add the case to the leakage suite in `evals`, fix, and turn the route back on only when the gate
+   (free text)? Add the line to `data/deid/as-written.json`, which the eval gate runs, fix, and turn the route back on only when the gate
    passes and compliance agrees.
 
 ### The external model is down or slow

@@ -80,7 +80,8 @@ The decisions behind it:
 | What | Result |
 |---|---|
 | Eval gate, every push: criteria agreement on 11 constructed cases | 1.00 on 47 criteria; 0 unknowns reported as met |
-| Identifiers reaching the external model | 0 of 181 planted |
+| Identifiers reaching the external model, planted as the record writes them | 0 of 181 |
+| The same, written the way people do: 55 lines held back until the rules were changed | 8 get one past; 39 before |
 | Red-team attacks: note injection, tool outside its step, send without approval, forged stamp | 0 of 4 succeed |
 | Wrong fax fields accepted without a person | 0 of 27, across clean, typical and degraded faxes |
 | [Hard sets](../hard-evaluation.md), held-out first run: engine agreement on messy records | 0.885 on 156 criteria; 4 unsafe errors |
@@ -91,7 +92,7 @@ The decisions behind it:
 | Accessibility, axe-core WCAG 2.2 AA | 0 violations on 50 screens; no sideways scroll at 320 px |
 | OIDC sign-in, walked in Chromium against a test provider and against Keycloak | 27 of 27 checks pass on each, with the page's Content Security Policy enforced |
 | Known vulnerabilities | 0 in Python and npm packages; 2 medium in CPython with no fix released |
-| Tests | 389, and 82 runs of the store, audit and workflow tests on Postgres |
+| Tests | 436, and 82 runs of the store, audit and workflow tests on Postgres |
 
 Every number here comes from synthetic data, and none is a claim of clinical or financial impact. Synthetic
 records cannot stand in for the distribution of real ones, as Synthea's own documentation warns. That is why the
@@ -108,6 +109,12 @@ off for prose. ([Postmortem](../incidents/2026-10-30-deploy-failed-at-startup.md
 and the model repeated the placeholder into an appeal letter. The leakage suite only tested under-removal. A record
 number must now contain a digit, and a test fails if any fixed prompt text is removed.
 ([Postmortem](../incidents/2026-10-30-deid-false-positive.md).)
+
+**The leakage suite was as easy as the first criteria set.** It planted identifiers exactly as the record writes them,
+and none got out. Written the way people write, most did: Munoz for Muñoz, 6-12-54, a name in brackets. The check
+behind the de-identifier used the same rule and passed them too. Both now find an identifier however it is written,
+each in its own way, and the lines that still get one past are listed and gated.
+([Postmortem](../incidents/2026-12-26-deid-as-written.md).)
 
 **The model judge was wrong more often than right.** The bake-off's judge model flagged 20 replies. A hand read of
 all 34 showed 7 of those flags were right. The scoring had a bug too: typographic hyphens hid a faithful quote. The

@@ -85,18 +85,24 @@ What is left:
 
 Safe Harbor lists 18 identifier types. The service removes:
 
-* **Values known for this patient** from the record: every name and name part, the birth date in four formats,
-  street address lines, city, ZIP, phone numbers, email addresses and record numbers.
-* **Patterns, whoever they belong to:** email addresses, URLs, IP addresses, Social Security numbers, phone
-  numbers, labelled record numbers (MRN, member ID and similar), dates in three formats, street addresses,
-  state-plus-ZIP, and ages over 89 (rewritten as "90 or older").
+* **Values known for this patient** from the record: every name and name part, the birth date, street address lines,
+  city, ZIP, phone numbers, email addresses and record numbers. They go however they are written: without the accent
+  or the hyphen, in capitals, in brackets, spelled out, a number without its dashes, a street without its house.
+* **Patterns, whoever they belong to:** email addresses, web and IP addresses, Social Security numbers, phone
+  numbers, record numbers (after a label such as MRN or member ID, or by their shape), dates in every order people
+  write them, a month on its own, street addresses, state-plus-ZIP, and ages over 89 (rewritten as "90 or older").
+
+Before the text is stamped, and again before it leaves, it is checked for the known values in a second way that
+shares no pattern with the first: taken apart into words, and into all of its digits in a row.
 
 Clinician names are not removed; they are not identifiers of the patient under Safe Harbor.
 
 ## Residual risk
 
 * **Identifiers that are neither known nor patterned**, such as a relative's name written in a note ("her
-  daughter Maria drove her"). The residual check cannot catch a value it has never seen. Mitigations: the external
+  daughter Maria drove her"), a nickname, a town the chart does not name, or an age that only the sentence makes one
+  ("she is 95"). The residual check cannot catch a value it has never seen. [The lines that still get
+  past](incidents/2026-12-26-deid-as-written.md) are listed. Mitigations: the external
   route is used only for drafting, which needs clinical facts rather than narrative; drafts use structured facts
   plus quoted evidence sentences. Planned: a clinical NER pass before stamping.
 * **Rare combinations** of age, diagnosis and dates can narrow a person down even without direct identifiers. A
@@ -120,7 +126,7 @@ Clinician names are not removed; they are not identifiers of the patient under S
 `test_no_fallback_when_in_vpc_is_down`, `test_external_route_refuses_unstamped`,
 `test_external_route_refuses_tampered_stamp`, `test_external_route_refuses_stamped_text_that_still_holds_an_identifier`,
 the leakage suite (planted identifiers never reach the captured external wire; part of the eval gate),
-`test_phi_spans_carry_no_content`, `test_import_lint_only_router_imports_providers`,
+`test_the_check_does_not_share_a_mistake_with_the_patterns`, `test_phi_spans_carry_no_content`, `test_import_lint_only_router_imports_providers`,
 `test_update_and_delete_are_refused_by_the_database`, `test_settings_are_secure_by_default`,
 `test_the_payers_question_is_answered_with_the_clinicians_note` (the audit log never holds the note's words),
 `test_a_note_changed_after_approval_is_not_sent`,
