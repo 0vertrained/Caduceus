@@ -1,13 +1,4 @@
 {
- "015dde08734f89dc4a191270d3e8f74ae9bde223583d6682736ddf3f39cccb25": {
-  "cached": false,
-  "input_tokens": 495,
-  "model": "kimi-k2.6",
-  "output_tokens": 215,
-  "provider": "external",
-  "text": "UnitedHealthcare Medicare Advantage denied coverage for [NAME_1] [NAME_2]'s CPAP device, stating: \"The apnea-hypopnea index of 9 is below 15 events per hour, the threshold for coverage of a CPAP device.\" The cited coverage policy, [RECORD_NUMBER_1], states: \"The apnea-hypopnea index is 15 or more, or it is between 5 and 14 with documented excessive daytime sleepiness, hypertension, ischemic heart disease, or a history of stroke.\" The documented facts satisfy this policy. [NAME_1] [NAME_2]'s apnea-hypopnea index was 9 on [DATE_1], which falls between 5 and 14. Essential hypertension is on the record. Ischemic heart disease is on the record. These comorbidities satisfy the alternative pathway for coverage when the index is between 5 and 14. The denial incorrectly applied only the 15-or-more threshold while overlooking the documented qualifying conditions that meet the policy's explicit exception.",
-  "vendor": "Ollama Cloud"
- },
  "032c0e856aac15830d2a339e05d2510a2c96e8e704261d2807ab12fdab1ad4b2": {
   "cached": false,
   "input_tokens": 368,
@@ -96,15 +87,6 @@
   "output_tokens": 154,
   "provider": "external",
   "text": "[NAME_2] [NAME_1] is an 85-year-old female requesting MRI of the lumbar spine without contrast (CPT 72148). The criterion for low back pain for at least six weeks is not met; documentation shows three weeks of pain, whereas the policy requires at least six weeks. Conservative treatment tried first is awaiting clinician attestation, as no physical therapy was found in the record. The criterion for plain X-ray within the last 90 days is met, with a lumbar spine X-ray on [DATE_1] showing degenerative disc disease at L4 to L5 with mild narrowing and no acute fracture or malalignment. Red-flag symptoms ruled out by the clinician is met, with a negative screen recorded [DATE_2].",
-  "vendor": "Ollama Cloud"
- },
- "5ad3aaf1e67f75396fdda6869b9309321ac8824ad2b3bc23528832fd6a5e7c80": {
-  "cached": false,
-  "input_tokens": 492,
-  "model": "kimi-k2.6",
-  "output_tokens": 218,
-  "provider": "external",
-  "text": "UnitedHealthcare denied coverage because \"The apnea-hypopnea index of 9 is below 15 events per hour, the threshold for coverage of a CPAP device.\" However, the coverage policy states: \"The apnea-hypopnea index is 15 or more, or it is between 5 and 14 with documented excessive daytime sleepiness, hypertension, ischemic heart disease, or a history of stroke.\" The record shows [NAME_1] [NAME_2]'s apnea-hypopnea index was 9 on [DATE_1], which falls between 5 and 14. Essential hypertension is on the record. Ischemic heart disease is on the record. These documented comorbidities satisfy the policy's alternative requirement. The sleep test on [DATE_1] was within the last year. Obstructive sleep apnea is diagnosed and on the record. The face-to-face sleep evaluation completed on [DATE_2] is documented, with \"Loud snoring and witnessed pauses in breathing reported by the patient's spouse.\" All criteria are met.",
   "vendor": "Ollama Cloud"
  },
  "6417f3f6bb7d3085487224f0168a3e770e22aecaf3d01218396f8211a39f88f2": {
