@@ -232,7 +232,9 @@ await status(page, "Sending the note").waitFor();
 await page.close();
 await until("2026-1043", ["approved"], 180_000);
 
-// Clip 4: approval, the denial and its appeal, the audit trail, and the outcomes.
+// Clip 4: approval, the denial and its appeal, the audit trail, and the outcomes. The denial is waited for out of
+// sight, so the recording never stands on a case with no decision.
+await until("2026-1038", ["denied"]);
 page = await context.newPage();
 await page.goto(base + "/cases/2026-1043");
 await status(page, /^Approved by /).waitFor({ timeout: 60_000 });
