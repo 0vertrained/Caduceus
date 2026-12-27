@@ -242,6 +242,7 @@ await say(page, "Tamarisk approved it, within the 7-day limit the CMS prior auth
 await page.goto(base + "/cases/2026-1038");
 await page.getByRole("heading", { name: /denied it$/ }).waitFor({ timeout: 60_000 });
 await page.mouse.wheel(0, 250);
+await pause(300);  // or the still is taken halfway through the scroll
 await still(page, "denial");
 await page.mouse.wheel(0, -250);
 await say(page, "Penstemon denied a CPAP request: AHI 9 is below 15. But its own policy covers 5 to 14 with hypertension.", 4400);
