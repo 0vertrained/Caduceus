@@ -70,7 +70,7 @@ jobs:
           cache-dependency-path: ui/package-lock.json
       - run: uv sync --locked
       - name: Tesseract OCR, for fax intake, and ffmpeg, to join the clips
-        run: sudo apt-get install -y --no-install-recommends tesseract-ocr ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr ffmpeg
       - run: npm ci --no-audit --no-fund && npm run build
         working-directory: ui
       - name: Install Playwright and Chromium
