@@ -22,7 +22,8 @@ T0 = datetime(2026, 10, 29, 19, 0, tzinfo=UTC)
 
 def a_case(case_id: str = "2026-1043", **fields) -> Case:
     return Case(id=case_id, patient_id="patient-1", service={"code": "72148", "short": "Lumbar MRI"},
-                criteria_set="dev-lumbar-mri@2026-09", as_of="2026-10-28", payer={"name": "Humana Medicare Advantage"},
+                criteria_set="dev-lumbar-mri@2026-09", as_of="2026-10-28",
+                payer={"name": "Tamarisk Medicare Advantage"},
                 ordering_clinician={"id": "pract-reyes", "name": "Dr. Ana Reyes"}, packet=["doc-1"], received_at=T0,
                 due_at=T0 + timedelta(hours=4), **fields)
 

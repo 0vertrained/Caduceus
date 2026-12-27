@@ -18,7 +18,7 @@ NOTE = ("Addendum to the visit of October 27. On exam I asked about and ruled ou
 
 
 def pended(svc, client, clock) -> dict:
-    """Harold's request, attested, approved and sent; Humana asks for the note behind the attestation."""
+    """Harold's request, attested, approved and sent; Tamarisk asks for the note behind the attestation."""
     _sign_harold(client)
     client.post(f"/api/cases/{HAROLD}/approve", headers=DOLORES)
     clock.advance(seconds=31)
@@ -33,7 +33,7 @@ def test_the_payers_question_is_answered_with_the_clinicians_note(env):  # noqa:
     assert "Red-flag symptoms ruled out" in case["reply"]["question"]
     attested = case["reply"]["attested"][0]
     assert attested["by"] == "Dr. Ana Reyes" and attested["at"].startswith("today")
-    assert case["summary"] == "Humana Medicare Advantage needs a note from Dr. Ana Reyes before it decides."
+    assert case["summary"] == "Tamarisk Medicare Advantage needs a note from Dr. Ana Reyes before it decides."
     actions = case["actions"]
     assert actions["can_ask_for_note"] and not actions["can_send_note"] and actions["can_return"]
     early = client.post(f"/api/cases/{HAROLD}/send-note", headers=DOLORES)
@@ -74,7 +74,7 @@ def test_the_payers_question_is_answered_with_the_clinicians_note(env):  # noqa:
     case = client.get(f"/api/cases/{HAROLD}", headers=DOLORES).json()
     assert case["status"] == {"key": "ready", "word": "Ready to approve"}
     assert case["reply"]["note"]["text"] == NOTE and case["reply"]["note"]["author"] == "Dr. Ana Reyes"
-    assert case["summary"] == "Dr. Ana Reyes signed the note. Read it, then send it to Humana Medicare Advantage."
+    assert case["summary"] == "Dr. Ana Reyes signed the note. Read it, then send it to Tamarisk Medicare Advantage."
     assert case["actions"]["can_send_note"] and not case["actions"]["can_ask_for_note"]
     assert client.post(f"/api/cases/{HAROLD}/request-note", headers=DOLORES).status_code == 409
 

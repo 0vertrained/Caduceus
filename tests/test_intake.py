@@ -29,7 +29,7 @@ def inbox(backend):
 
 
 def test_no_wrong_field_is_accepted_without_a_person():
-    known = {"payers": {"Medicare", "UnitedHealthcare Medicare Advantage"}, "codes": {"E0601", "27447", "72148"},
+    known = {"payers": {"Medicare", "Penstemon Medicare Advantage"}, "codes": {"E0601", "27447", "72148"},
              "clinicians": {"Dr. Ana Reyes", "Dr. Marcus Lee", "Dr. Priya Patel"}}
     for meta in MANIFEST.values():
         fields = check(read_fax(DATA / "faxes" / meta["file"])["fields"], known)
@@ -102,12 +102,12 @@ def test_the_form_follows_the_page_and_starts_on_the_closest_choice_on_file(inbo
     # One choice for the service, by its code; both lines the fax gave are shown as read.
     service = form["service_code"]
     assert service["label"] == "Requested service" and service["initial"] == "72148"
-    assert service["read_as"] == "72148 one, MRI of the lumbar spine without contrast"
+    assert service["read_as"] == "72148 oan, MRI of the lumbar spine without contrast"
     assert {"code": "72148", "label": "MRI of the lumbar spine without contrast (CPT 72148)"} in \
         item["choices"]["services"]
-    assert form["payer"]["initial"] == "UnitedHealthcare Medicare Advantage"
+    assert form["payer"]["initial"] == "Penstemon Medicare Advantage"
     assert form["birth_date"] == form["birth_date"] | {"kind": "date", "initial": "03/09/1941"}
-    assert form["member_id"]["kind"] == "text" and form["member_id"]["initial"] == "mvo0s4522654"
+    assert form["member_id"]["kind"] == "text" and form["member_id"]["initial"] == "mvo084522654"
     assert item["to_check"] == sum(1 for f in item["form"] if f["problem"]) == 7
 
     clean = client.get("/api/intake/FAX-0001", headers=DOLORES).json()
@@ -178,7 +178,7 @@ def test_the_patient_is_found_in_the_chart_or_the_closest_are_offered(inbox):
     assert found["patient"] | {"ref": None} == {"ref": None, "name": "Shelba Gulgowski", "born": "March 9, 1941",
                                                 "birth_date": "03/09/1941", "city": "Santa Fe"}
     # The plan on file comes with the match, so the screen can compare it with the fax; only its last 4 digits.
-    assert found["on_file"] == {"payer": "UnitedHealthcare Medicare Advantage", "member_id_last4": "2654"}
+    assert found["on_file"] == {"payer": "Penstemon Medicare Advantage", "member_id_last4": "2654"}
     patient_id = svc.cases.get("2026-1043").patient_id  # a record number never leaves: not this one, not hers
     shelba = svc.store.find_patient("Shelba Gulgowski", "1941-03-09")
     assert shelba not in look("Shelba Gulgowski", "03/09/1941").text and patient_id not in found["patient"]["ref"]

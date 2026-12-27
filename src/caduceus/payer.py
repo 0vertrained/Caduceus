@@ -19,8 +19,8 @@ REVIEW_ACTION = "https://codesystem.x12.org/005010/306"
 
 # The plans CMS-0057-F covers owe a decision within 7 calendar days, or 72 hours when expedited, with a specific
 # reason for any denial. Original Medicare is not one of them.
-PLAN_TYPES = {"Humana Medicare Advantage": "Medicare Advantage",
-              "UnitedHealthcare Medicare Advantage": "Medicare Advantage",
+PLAN_TYPES = {"Tamarisk Medicare Advantage": "Medicare Advantage",
+              "Penstemon Medicare Advantage": "Medicare Advantage",
               "Medicaid managed care": "Medicaid managed care", "Medicare": "Original Medicare"}
 RULE_PLANS = {"Medicare Advantage", "Medicaid managed care"}
 STANDARD_DECISION_DAYS, EXPEDITED_DECISION_HOURS = 7, 72
@@ -132,9 +132,9 @@ class MockPayer:
     """Approves complete requests. Payers in `pend_attested` ask for the note behind any attested criterion, and
     approve once a reply carries a note."""
 
-    def __init__(self, pend_attested: frozenset[str] = frozenset({"Humana Medicare Advantage"}),
+    def __init__(self, pend_attested: frozenset[str] = frozenset({"Tamarisk Medicare Advantage"}),
                  published: dict[str, str] | None = None,
-                 strict_sleep_apnea: frozenset[str] = frozenset({"UnitedHealthcare Medicare Advantage"}),
+                 strict_sleep_apnea: frozenset[str] = frozenset({"Penstemon Medicare Advantage"}),
                  review_seconds: float = 0.0):
         self._pend_attested = pend_attested
         self._review = review_seconds  # before a decision can be read; half when expedited

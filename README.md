@@ -7,9 +7,9 @@ the ordering clinician to confirm from their phone. Nothing reaches the payer un
 seconds after that they can still undo, and until it is sent it can still be recalled.
 
 It is a portfolio project for forward-deployed engineering. Every patient is synthetic (Synthea), and the payers
-are simulated: Humana and UnitedHealthcare appear by name for realism, but every decision is the mock payer's, not
-theirs. The interesting parts are the ones a real deployment would be judged on: where PHI may go, how a decision
-can be audited, and whether the people who use it every day can.
+are simulated: Tamarisk and Penstemon are insurers I made up, and every decision is the mock payer's. The interesting
+parts are the ones a real deployment would be judged on: where PHI may go, how a decision can be audited, and whether
+the people who use it every day can.
 
 **Who built it.** I'm Rami. I spent nearly five years at Presbyterian Healthcare Services in New Mexico, working on the
 gap between a doctor ordering a referral and the patient getting an appointment: what the clinics needed from Epic,
@@ -57,7 +57,7 @@ administration page. It was recorded with the in-network model running, as the d
 
 | The payer asks a question | A denial, and the appeal drafted from the policy |
 |---|---|
-| ![Humana asks for the note behind the clinician's attestation](docs/screenshots/payer-question.png) | ![UnitedHealthcare's specific reason, the policy sentence and the record, side by side](docs/screenshots/denial.png) |
+| ![Tamarisk asks for the note behind the clinician's attestation](docs/screenshots/payer-question.png) | ![Penstemon's specific reason, the policy sentence and the record, side by side](docs/screenshots/denial.png) |
 
 | The case history, sealed | Where patient information can go | Outcomes, counted from the audit log |
 |---|---|---|

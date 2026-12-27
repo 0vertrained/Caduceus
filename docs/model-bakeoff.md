@@ -5,6 +5,8 @@
 one is not.
 **Data:** [evals/bakeoff/results.json](../evals/bakeoff/results.json) holds every request's reply, time, rule
 scores and judge verdict. [evals/bakeoff/summary.md](../evals/bakeoff/summary.md) is the table below.
+They are kept as they were recorded. The appeal among them names a real insurer, as the demo's simulated payer then
+did; the demo's insurers have had made-up names since December 26, 2026.
 
 ## The question
 

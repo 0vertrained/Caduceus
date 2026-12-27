@@ -205,7 +205,7 @@ page = await context.newPage();
 await page.goto(base + "/cases/2026-1043");
 await page.getByRole("heading", { name: "Coverage criteria" }).waitFor();  // loaded, so the check below is not early
 if (await status(page, "Its decision is expected by").isVisible().catch(() => false)) {
-  await say(page, "Humana is reviewing it, and said when it would decide. Caduceus asks again only then.", 3800);
+  await say(page, "Tamarisk is reviewing it, and said when it would decide. Caduceus asks again only then.", 3800);
   await page.close();
   await until("2026-1043", ["pended"]);
   page = await context.newPage();
@@ -213,7 +213,7 @@ if (await status(page, "Its decision is expected by").isVisible().catch(() => fa
 }
 await page.getByRole("heading", { name: /asked a question$/ }).waitFor({ timeout: 90_000 });
 await still(page, "payer-question");
-await say(page, "Humana pended it: it wants the clinical note behind Dr. Reyes's answer. Caduceus never writes that note for her.", 4400);
+await say(page, "Tamarisk pended it: it wants the clinical note behind Dr. Reyes's answer. Caduceus never writes that note for her.", 4400);
 await page.getByRole("button", { name: /^Ask Dr\. Ana Reyes for the note$/ }).click();
 await status(page, "comes back to you when they sign it").waitFor();
 await page.getByRole("region", { name: "Guided tour" }).getByRole("button", { name: /^Switch to Dr\. Ana Reyes/ }).click();
@@ -235,13 +235,13 @@ await until("2026-1043", ["approved"], 180_000);
 page = await context.newPage();
 await page.goto(base + "/cases/2026-1043");
 await status(page, /^Approved by /).waitFor({ timeout: 60_000 });
-await say(page, "Humana approved it, within the 7-day limit the CMS prior authorization rule sets.", 3400);
+await say(page, "Tamarisk approved it, within the 7-day limit the CMS prior authorization rule sets.", 3400);
 await page.goto(base + "/cases/2026-1038");
 await page.getByRole("heading", { name: /denied it$/ }).waitFor({ timeout: 60_000 });
 await page.mouse.wheel(0, 250);
 await still(page, "denial");
 await page.mouse.wheel(0, -250);
-await say(page, "UnitedHealthcare denied a CPAP request: AHI 9 is below 15. But its own policy covers 5 to 14 with hypertension.", 4400);
+await say(page, "Penstemon denied a CPAP request: AHI 9 is below 15. But its own policy covers 5 to 14 with hypertension.", 4400);
 await page.mouse.wheel(0, 350);
 await say(page, "Caduceus drafted the appeal from the payer's reason, the policy sentence and the record. A person sends it.", 4200);
 await page.getByRole("button", { name: /^Send the appeal to / }).click();

@@ -13,7 +13,7 @@
     "criteria_set": "dev-lumbar-mri@2026-09",
     "as_of": "2026-10-28",
     "payer": {
-      "name": "Humana Medicare Advantage",
+      "name": "Tamarisk Medicare Advantage",
       "member_id_last4": "8237"
     },
     "ordering_clinician": {
@@ -89,7 +89,7 @@
     "criteria_set": "dev-cpap-osa@2026-09",
     "as_of": "2026-10-28",
     "payer": {
-      "name": "UnitedHealthcare Medicare Advantage",
+      "name": "Penstemon Medicare Advantage",
       "member_id_last4": "6490"
     },
     "ordering_clinician": {
@@ -199,7 +199,7 @@
     "criteria_set": "dev-knee-arthroplasty@2026-09",
     "as_of": "2026-10-28",
     "payer": {
-      "name": "Humana Medicare Advantage",
+      "name": "Tamarisk Medicare Advantage",
       "member_id_last4": "0287"
     },
     "ordering_clinician": {
@@ -273,7 +273,7 @@
     "criteria_set": "dev-lumbar-mri@2026-09",
     "as_of": "2026-10-28",
     "payer": {
-      "name": "UnitedHealthcare Medicare Advantage",
+      "name": "Penstemon Medicare Advantage",
       "member_id_last4": "2654"
     },
     "ordering_clinician": {
@@ -350,7 +350,7 @@
     "criteria_set": "dev-lumbar-mri@2026-09",
     "as_of": "2026-10-28",
     "payer": {
-      "name": "Humana Medicare Advantage",
+      "name": "Tamarisk Medicare Advantage",
       "member_id_last4": "6419"
     },
     "ordering_clinician": {

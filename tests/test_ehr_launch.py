@@ -104,8 +104,8 @@ def test_a_launch_opens_the_patients_record_and_says_what_it_holds(ehr):
     assert services["E0601"]["answers"] == ("The record answers 1 of the 4 criteria. Dr. Priya Patel will be asked "
                                             "to confirm the other 3.")
     assert services["27447"]["side"] == "knee" and services["27447"]["met"] == 2
-    assert view["payers"] == ["Humana Medicare Advantage", "Medicaid managed care", "Medicare",
-                              "UnitedHealthcare Medicare Advantage"]
+    assert view["payers"] == ["Medicaid managed care", "Medicare", "Penstemon Medicare Advantage",
+                              "Tamarisk Medicare Advantage"]
     assert view["cases"] == [] and PATIENT_ID not in json.dumps(view)  # the EHR's id for the patient stays inside
 
 

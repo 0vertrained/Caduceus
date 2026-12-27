@@ -69,7 +69,7 @@ def wrong_knee(c: Ctx) -> dict:
         ("therapy", "Completed 14 weeks of supervised physical therapy for the left knee without lasting relief.",
          "conservative_therapy"),
     ]
-    return {"service": "knee", "side": "right", "payer": "Humana Medicare Advantage", "clinician": "lee",
+    return {"service": "knee", "side": "right", "payer": "Tamarisk Medicare Advantage", "clinician": "lee",
             "due_in_hours": 30, "criteria_set": "knee-arthroplasty@2026-11",
             "expected": {"arthritis_of_this_knee": "unmet", "imaging_shows_arthritis": "met",
                          "conservative_therapy": "met", "functional_disability": "met", "no_active_infection": "met",
@@ -92,7 +92,7 @@ def therapy_only_in_the_packet(c: Ctx) -> dict:
                     "minimal improvement in radicular pain.", "conservative_care"),
         ("visit", "She asks whether the therapy notes from Sangre de Cristo were received.", None),
     ]
-    return {"service": "lumbar", "payer": "UnitedHealthcare Medicare Advantage", "clinician": "reyes",
+    return {"service": "lumbar", "payer": "Penstemon Medicare Advantage", "clinician": "reyes",
             "due_in_hours": 22, "criteria_set": "dev-lumbar-mri@2026-09",
             "expected": {"lbp_duration": "met", "conservative_care": "unknown", "recent_xray": "met",
                          "red_flags_excluded": "met"}}
@@ -113,7 +113,7 @@ def expedited_cpap(c: Ctx) -> dict:
          "in_person_evaluation"),
         ("visit", "Paroxysmal atrial fibrillation; nighttime episodes coincide with oxygen desaturation.", None),
     ]
-    return {"service": "cpap", "payer": "Humana Medicare Advantage", "clinician": "patel", "due_in_hours": 6,
+    return {"service": "cpap", "payer": "Tamarisk Medicare Advantage", "clinician": "patel", "due_in_hours": 6,
             "criteria_set": "cpap-osa@2026-11", "urgency": "expedited",
             "urgency_reason": "Severe sleep apnea with oxygen falling to 71% at night and paroxysmal atrial "
                               "fibrillation; waiting seven days risks harm to the heart.",

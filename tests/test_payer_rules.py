@@ -10,7 +10,7 @@ from caduceus.auth import AGENT
 from caduceus.workflow import ActionRefused
 from tests.test_workflow_api import DOLORES, as_user, env  # noqa: F401 - env is a fixture
 
-SLEEP = "2026-1038"   # UnitedHealthcare Medicare Advantage, CPAP, AHI 9 with hypertension
+SLEEP = "2026-1038"   # Penstemon Medicare Advantage, CPAP, AHI 9 with hypertension
 KNEE = "2026-1041"    # Original Medicare, total knee replacement
 SAM = as_user("sam")
 

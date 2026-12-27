@@ -260,16 +260,16 @@ def cpap(o: Overlay, variant: str, synthea_osa: bool) -> dict:
 
 SCENARIOS = [
     # case id, service, variant, patient requirement, payer, hours from seeding until due
-    ("2026-1043", "lumbar", "undocumented_red_flags", {"without": ["278860009"]}, "Humana Medicare Advantage", 1.5),
+    ("2026-1043", "lumbar", "undocumented_red_flags", {"without": ["278860009"]}, "Tamarisk Medicare Advantage", 1.5),
     ("2026-1041", "knee", "all_met", {"with": ["239873007"]}, "Medicare", 4),
-    ("2026-1038", "cpap", "mild_with_htn", {"with": ["59621000"]}, "UnitedHealthcare Medicare Advantage", 4),
+    ("2026-1038", "cpap", "mild_with_htn", {"with": ["59621000"]}, "Penstemon Medicare Advantage", 4),
     ("2026-1036", "lumbar", "all_met", {"with": ["278860009"]}, "Medicare", 27),
     ("2026-1035", "cpap", "no_sleep_eval", {"without": ["59621000", "414545008"]}, "Medicaid managed care", 23),
-    ("2026-1033", "knee", "short_therapy", {"with": ["239873007"]}, "Humana Medicare Advantage", 98),
+    ("2026-1033", "knee", "short_therapy", {"with": ["239873007"]}, "Tamarisk Medicare Advantage", 98),
     ("2026-1031", "cpap", "severe", {}, "Medicare", 99),
-    ("2026-1029", "lumbar", "too_early", {}, "UnitedHealthcare Medicare Advantage", 120),
+    ("2026-1029", "lumbar", "too_early", {}, "Penstemon Medicare Advantage", 120),
     ("2026-1027", "knee", "infection", {}, "Medicare", 122),
-    ("2026-1025", "lumbar", "stale_xray", {}, "Humana Medicare Advantage", 140),
+    ("2026-1025", "lumbar", "stale_xray", {}, "Tamarisk Medicare Advantage", 140),
     ("2026-1023", "cpap", "no_test", {}, "Medicare", 145),
 ]
 
