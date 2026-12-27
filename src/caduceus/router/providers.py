@@ -159,6 +159,7 @@ class CachingProvider(Provider):
 
     def __init__(self, inner: Provider | None, recordings: Path | None = None, model: str | None = None):
         self._inner = inner
+        self._asked: set[str] = set()
         self.live = True  # False while the demo seeds: a cold start must never wait on a model
         recorded = json.loads(recordings.read_text()) if recordings is not None and recordings.exists() else {}
         for key, c in recorded.items():
@@ -184,6 +185,7 @@ class CachingProvider(Provider):
         key = self.key(self.model, system, user, max_tokens, schema)
         with self._lock:
             hit = self._replies.get(key)
+            self._asked.add(key)
         if hit is not None:
             return replace(hit, cached=True)
         if self._inner is None or not self.live:
@@ -193,8 +195,9 @@ class CachingProvider(Provider):
         return completion
 
     def export(self) -> dict[str, dict]:
+        """The replies to what was asked here, so a recorded one that nothing asks for any more is dropped."""
         with self._lock:
-            return {k: asdict(v) for k, v in self._replies.items() if v.model == self.model}
+            return {k: asdict(v) for k, v in self._replies.items() if k in self._asked and v.model == self.model}
 
 
 class StubProvider(Provider):

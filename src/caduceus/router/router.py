@@ -116,7 +116,7 @@ class Router:
                 external.live = live  # type: ignore[union-attr]
 
     def recordings(self) -> dict[str, dict]:
-        """Replies the de-identified route has seen, for scripts/record_completions.py."""
+        """Replies to what the de-identified route was asked, for scripts/record_completions.py."""
         export = getattr(self._external, "export", None)
         return export() if export else {}
 

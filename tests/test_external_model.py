@@ -52,7 +52,9 @@ def test_identical_requests_are_answered_once_and_recordings_replay(tmp_path):
     path.write_text(json.dumps(live.export()))
     CachingProvider._replies.clear()
     replay = CachingProvider(None, path)
+    assert replay.export() == {}  # nothing has asked for it yet, so it would not be recorded again
     assert replay.model == "m-1" and replay.complete("s", "facts").text == "reply to facts"
+    assert replay.export() == json.loads(path.read_text())
     with pytest.raises(ProviderUnavailable, match="no recorded reply"):
         replay.complete("s", "other facts")
     CachingProvider._replies.clear()
