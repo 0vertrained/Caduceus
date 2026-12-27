@@ -187,7 +187,8 @@ await page.locator("mark").filter({ hasText: "10 weeks of physical therapy" }).w
 await still(page, "where-to-look");
 await say(page, "It opens the outside therapy summary on the passage. That's where to look, not evidence: only Dr. Reyes can confirm it.", 4800);
 await page.goto(base + "/cases/2026-1051");
-const why = page.getByText(/left knee is charted, but the request is for the right side/);
+// The criterion says it, and so does the letter under it: the criterion comes first.
+const why = page.getByText(/left knee is charted, but the request is for the right side/).first();
 await why.waitFor();
 await why.evaluate((el) => el.scrollIntoView({ block: "center" }));  // the reason on screen, not just the case
 await pause(300);
