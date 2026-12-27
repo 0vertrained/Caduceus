@@ -200,7 +200,8 @@ def test_two_names_as_long_as_each_other_keep_the_charts_order():
     assert [v for _, v in ctx.known_values()] == ["Ruth Hale", "Dora Hale", "Ruth", "Hale", "Dora"]
 
 
-def test_a_token_inside_what_another_took_out_is_filled_in_too(deid):
-    text = "Sent to portal.example.org/munoz/knee for Ana."
+@pytest.mark.parametrize("address", ["portal.example.org/munoz/knee", "https://portal.example.org/munoz"])
+def test_a_token_inside_what_another_took_out_is_filled_in_too(deid, address):
+    text = f"Sent to {address}, for Ana."
     out = deid.deidentify(text, ANA)
-    assert out.text == "Sent to [URL_1] for [NAME_2]." and reidentify(out.text, out.token_map) == text
+    assert out.text == "Sent to [URL_1], for [NAME_2]." and reidentify(out.text, out.token_map) == text

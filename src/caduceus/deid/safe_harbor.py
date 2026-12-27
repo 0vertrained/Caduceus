@@ -57,8 +57,9 @@ UNIT = r"(?:,?\s+(?:(?:Apt|Apartment|Suite|Ste|Unit)\b\.?\s*|#\s*)[A-Za-z0-9-]+)
 # around an identifier to know it for one names it `it`, and only that part goes.
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [(kind, re.compile(shape, re.ASCII | flags)) for kind, shape, flags in [
     ("EMAIL", r"\b[\w.+-]+@[\w-]+\.[\w.-]*\w", 0),
-    ("URL", r"\b(?:https?://|www\.)\S*[\w/]", re.I),
-    ("URL", r"\b(?:[a-z0-9-]+\.)+(?:com|org|net|edu|gov|info|health|example)\b(?::\d+)?(?:/(?:\S*[\w/])?)?", re.I),
+    # An address goes to its end, and a name in it may be a token by now.
+    ("URL", r"\b(?:https?://|www\.)\S*[\w/\]]", re.I),
+    ("URL", r"\b(?:[a-z0-9-]+\.)+(?:com|org|net|edu|gov|info|health|example)\b(?::\d+)?(?:/(?:\S*[\w/\]])?)?", re.I),
     ("IP", r"\b(?:\d{1,3}\.){3}\d{1,3}\b", 0),
     ("SSN", r"\b\d{3}[-. ]\d{2}[-. ]\d{4}\b", 0),
     ("PHONE", r"(?<![\w.])(?:\+?1[\s./-]{0,2})?(?:\(\d{3}\)|\d{3})[\s./-]{0,3}\d{3}[\s./-]{0,3}\d{4}\b", 0),
