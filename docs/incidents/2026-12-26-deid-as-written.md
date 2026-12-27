@@ -44,9 +44,11 @@ column says the rules are not fitted to the lines they came from, and no more th
 ## What changed
 
 - **Known values go however they are written**: without accents, in any capitals, with other or no separators, in
-  brackets, spelled out, half of a double surname, a two-letter name such as Ng, a street without its house number.
+  brackets, spelled out, in letters of another alphabet that look the same, half of a double surname, a two-letter name
+  such as Ng, a user name such as `gromero54`, a street without its house number.
 - **More shapes**: dates in every order, a month on its own, phone numbers without separators, record numbers without
-  a label, web addresses without `www`, New Mexico street names, ages said in other ways.
+  a label, web addresses without `www`, New Mexico street names, ages said in other ways, and the birth year of
+  somebody over 89.
 - **The check looks in its own way.** It takes the text apart into words, and into all its digits in a row, and
   compares those. `test_the_check_does_not_share_a_mistake_with_the_patterns` turns the patterns off and requires it to
   refuse the text by itself.
@@ -59,7 +61,7 @@ left to chance, so a recorded reply could be missed after a restart. The chart's
 
 ## What still gets past
 
-A name, nickname or town the chart does not know ("his daughter Maria drove him"), and numbers that only the sentence
+A name, nickname, misspelling or town the chart does not know ("his daughter Maria drove him"), and numbers that only the sentence
 makes an identifier ("she is 95", "SSN ends in 4320"). No pattern can know these. Two things stand in for one: the
 external model is only given structured facts and quoted evidence, not whole notes, and a clinical named-entity pass
 before stamping is next.
