@@ -150,6 +150,8 @@ ANA = PatientContext(names=["Ana María Muñoz-Baca", "Linh Ng"], birth_date=dat
     ("At 1126 Paseo Real until 2024", "At [ADDRESS_1] until 2024"),
     ("Cell 5055550182, or 555-0182", "Cell [PHONE_1], or [PHONE_2]"),
     ("MV204417, 204417, 999 84 5196", "[RECORD_NUMBER_2], [RECORD_NUMBER_3], [RECORD_NUMBER_1]"),
+    ("munoz48.pdf, login abaca", "[NAME_1]48.pdf, login [NAME_2]"),
+    ("Мuñоz in Cyrillic and Greek letters", "[NAME_1] in Cyrillic and Greek letters"),
 ])
 def test_what_the_chart_knows_goes_however_it_is_written(deid, text, sent):
     assert deid.deidentify(text, ANA).text == sent
@@ -158,15 +160,37 @@ def test_what_the_chart_knows_goes_however_it_is_written(deid, text, sent):
 @pytest.mark.parametrize("text", [
     "11-2-1948", "11.2.48", "11–2–1948", "2 November 1948", "2-Nov-1948", "02NOV1948", "the 2nd of November, 1948",
     "1948/11/02", "19481102", "November 1948", "Nov ’48", "11/1948", "in November", "since May", "on 11/2",
+    "11 / 2 / 1948",
 ])
 def test_dates_go_in_every_order_people_write_them(deid, text):
     out = deid.deidentify(f"Seen {text}.", PatientContext()).text
-    assert out.startswith("Seen ") and "[DATE_1]" in out or "[RECORD_NUMBER_1]" in out
-    assert "Nov" not in out and "NOV" not in out and "11" not in out and "May" not in out
+    assert out in {f"Seen {before}[{kind}_1]." for before in ("", "in ", "on ", "since ", "the ")
+                   for kind in ("DATE", "RECORD_NUMBER")}
 
 
-@pytest.mark.parametrize("text", ["93 y.o. woman", "93-yr-old woman", "93yo woman", "ninety-three years old", "aged 93",
-                                  "a hundred and one years old", "Age: 104"])
+@pytest.mark.parametrize("text,sent", [
+    ("DOB 14-Nov-53, 8 Feb 31", "DOB [DATE_1], [DATE_2]"),
+    ("Grade 4 June 3, 2026 and grade 4 June 13, 2026", "Grade 4 [DATE_1] and grade 4 [DATE_2]"),
+    ("DOB: 110248, platelets 110248", "DOB: [DATE_1], platelets 110248"),
+])
+def test_a_day_before_the_month_is_told_from_a_number_before_a_date(deid, text, sent):
+    assert deid.deidentify(text, PatientContext()).text == sent
+
+
+def test_a_birth_year_goes_when_it_says_an_age_over_89(deid):
+    sent = deid.deidentify("Born in 1931, seen 2/8/1931 to 2026.", PatientContext(birth_date=date(1931, 2, 8))).text
+    assert sent == "Born in [DATE_2], seen [DATE_1] to 2026."
+    assert deid.deidentify("Born in 1948.", ANA).text == "Born in 1948."
+
+
+def test_a_street_goes_under_either_of_its_names(deid):
+    ctx = PatientContext(address_lines=["418 Acequia Lane", "9 Canyon Rd"])
+    sent = deid.deidentify("418 acequia ln, on Acequia Ln, 9 Canyon Road, 418 Acequia", ctx).text
+    assert sent == "[ADDRESS_1], on [ADDRESS_4], [ADDRESS_3], [ADDRESS_2]"
+
+
+@pytest.mark.parametrize("text", ["93 y.o. woman", "93-yr-old woman", "93yo woman", "93y woman", "aged 93", "Age: 104",
+                                  "ninety-three years old", "a hundred and one years old"])
 def test_an_age_over_89_goes_however_it_is_said(deid, text):
     out = deid.deidentify(text, PatientContext()).text
     assert "90 or older" in out and not any(c in out for c in "3414") and "ninety" not in out and "hundred" not in out
