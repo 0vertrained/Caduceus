@@ -123,8 +123,15 @@ def _name_parts(name: str) -> list[str]:
             or (len(letters) == 2 and letters[0].isupper() and letters not in _PARTICLES)]
 
 
+def _says_something(category: str, value: str) -> bool:
+    """A name charted as "?" is nobody's, and neither is the telephone number "none"."""
+    return bool(re.search(r"\d" if category in ("PHONE", "RECORD_NUMBER", "ZIP") else r"[^\W_]", _plain(value)))
+
+
 def _patterns(category: str, value: str) -> list[re.Pattern[str]]:
     """The ways a person writes a value the chart knows, as patterns over plain text: the fullest first."""
+    if not _says_something(category, value):
+        return []
     words = _words(value)
     whole, digits = "".join(words), "".join(c for c in value if c.isdigit())
     start, end = (_START_NAME, _END_NAME) if category in ("NAME", "CITY") else (_START, _END)
@@ -276,6 +283,8 @@ class SafeHarborDeidentifier:
         said, digits = f" {' '.join(words)} ".lower(), "".join(c for c in rest if c.isdigit())
         hits = []
         for category, value in ctx.known_values():
+            if not _says_something(category, value):
+                continue
             its_words = re.findall(r"[^\W\d_]+|\d+", _plain(value))
             whole, number = "".join(its_words), "".join(c for c in value if c.isdigit())
             if category == "NAME" and len(whole) == 2:

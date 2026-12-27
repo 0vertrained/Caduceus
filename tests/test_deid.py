@@ -219,6 +219,12 @@ def test_the_check_does_not_share_a_mistake_with_the_patterns(deid, monkeypatch)
             deid.deidentify(text, ANA)
 
 
+def test_a_value_that_says_nothing_is_nobodys(deid):
+    ctx = PatientContext(names=["?", "—"], city="-", address_lines=["."], phones=["none"], record_numbers=["#"])
+    assert deid.deidentify("Seen today? Relief: none.", ctx).text == "Seen today? Relief: none."
+    assert deid.deidentify("5055550182", ctx).text == "[PHONE_1]"
+
+
 def test_two_names_as_long_as_each_other_keep_the_charts_order():
     ctx = PatientContext(names=["Ruth Hale", "Dora Hale"])
     assert [v for _, v in ctx.known_values()] == ["Ruth Hale", "Dora Hale", "Ruth", "Hale", "Dora"]
