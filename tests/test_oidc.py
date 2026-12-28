@@ -5,6 +5,7 @@ The provider is tests/mock_idp.py, on a real socket, because the API fetches its
 
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 import secrets
@@ -20,6 +21,7 @@ from fastapi.testclient import TestClient
 
 from caduceus.api import create_app
 from caduceus.app_factory import Settings, build_services
+from caduceus.mcp_servers import JwtTokenVerifier
 from tests.conftest import DATA, ROOT, TEST_KEY
 from tests.mock_idp import Client, MockIdP, s256
 
@@ -137,6 +139,16 @@ def test_the_api_refuses_a_token(api, idp, change):
     assert api.get("/api/me", headers=bearer(idp.access_token("dolores"))).status_code == 200  # the one unchanged
     r = api.get("/api/me", headers=bearer(idp.access_token("dolores", **change)))
     assert r.status_code == 401 and r.json() == {"detail": "Sign in to continue."}
+
+
+@pytest.mark.parametrize("change", REFUSED.values(), ids=REFUSED.keys())
+def test_the_tool_servers_over_http_refuse_it_too(idp, change):
+    """One difference: the agent's service identity cannot sign in to the UI, and calling tools is what it is for."""
+    verifier = JwtTokenVerifier(f"{idp.issuer}/protocol/openid-connect/certs", idp.issuer, "caduceus-api")
+    good = asyncio.run(verifier.verify_token(idp.access_token("dolores")))
+    assert good is not None and good.subject == "dolores" and good.expires_at
+    is_the_agent = change.get("claims") == {"caduceus_role": "agent_runtime"}
+    assert (asyncio.run(verifier.verify_token(idp.access_token("dolores", **change))) is not None) is is_the_agent
 
 
 def test_the_api_refuses_the_ui_its_own_id_token(api, idp, browser):
