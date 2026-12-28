@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Any
 
 import jwt
 
@@ -41,6 +42,20 @@ class AuthError(Exception):
     """The request's sign-in is missing or not valid."""
 
 
+def verified_claims(jwks: jwt.PyJWKClient, token: str, issuer: str | None, audience: str | None) -> dict[str, Any]:
+    """What the provider says about who holds this token, or AuthError. The API and the tool servers both ask here."""
+    try:
+        key = jwks.get_signing_key_from_jwt(token).key
+        # A token with no expiry would be good forever, and one with no subject names no one: both are refused.
+        claims: dict[str, Any] = jwt.decode(token, key, algorithms=["RS256", "ES256"], audience=audience, issuer=issuer,
+                                            options={"require": ["exp", "iss", "aud", "sub"]})
+    except jwt.PyJWTError as e:
+        raise AuthError(f"invalid token: {type(e).__name__}") from e
+    if not isinstance(claims["sub"], str) or not claims["sub"]:
+        raise AuthError("token has no subject")
+    return claims
+
+
 class Authenticator:
     def __init__(self, mode: str = "dev", jwks_url: str | None = None, issuer: str | None = None,
                  audience: str | None = None, role_claim: str = "caduceus_role"):
@@ -60,16 +75,8 @@ class Authenticator:
             return principal
         if not authorization or not authorization.lower().startswith("bearer "):
             raise AuthError("missing bearer token")
-        token = authorization.split(" ", 1)[1]
-        try:
-            key = self._jwks.get_signing_key_from_jwt(token).key  # type: ignore[union-attr]
-            # A token with no expiry would be good forever, and one with no subject names no one: both are refused.
-            claims = jwt.decode(token, key, algorithms=["RS256", "ES256"], audience=self._audience,
-                                issuer=self._issuer, options={"require": ["exp", "iss", "aud", "sub"]})
-        except jwt.PyJWTError as e:
-            raise AuthError(f"invalid token: {type(e).__name__}") from e
-        if not isinstance(claims["sub"], str) or not claims["sub"]:
-            raise AuthError("token has no subject")
+        claims = verified_claims(self._jwks, authorization.split(" ", 1)[1],  # type: ignore[arg-type]
+                                 self._issuer, self._audience)
         try:
             role = Role(claims[self._role_claim])
         except (KeyError, ValueError) as e:

@@ -21,14 +21,14 @@ from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.auth.provider import AccessToken
 from mcp.server.mcpserver import MCPServer
 
-from caduceus.auth import Principal, Role
+from caduceus.auth import AuthError, Principal, Role, verified_claims
 from caduceus.tools import ToolGateway, ToolSpec
 
 SERVERS = ("ehr", "documents", "policies", "tickets", "payer")
 
 
 class JwtTokenVerifier:
-    """Verifies bearer tokens for the HTTP transport against the identity provider's signing keys."""
+    """Verifies bearer tokens for the HTTP transport the way the API does (caduceus.auth.verified_claims)."""
 
     def __init__(self, jwks_url: str, issuer: str, audience: str, role_claim: str = "caduceus_role"):
         self._jwks = jwt.PyJWKClient(jwks_url)
@@ -36,14 +36,12 @@ class JwtTokenVerifier:
 
     async def verify_token(self, token: str) -> AccessToken | None:
         try:
-            key = self._jwks.get_signing_key_from_jwt(token).key
-            claims = jwt.decode(token, key, algorithms=["RS256", "ES256"], audience=self._audience,
-                                issuer=self._issuer)
+            claims = verified_claims(self._jwks, token, self._issuer, self._audience)
             Role(claims[self._role_claim])
-        except (jwt.PyJWTError, KeyError, ValueError):
+        except (AuthError, KeyError, ValueError):
             return None
         return AccessToken(token=token, client_id=claims.get("azp", claims["sub"]), scopes=[],
-                           expires_at=claims.get("exp"), subject=claims["sub"], claims=claims, resource=self._audience)
+                           expires_at=int(claims["exp"]), subject=claims["sub"], claims=claims, resource=self._audience)
 
 
 def principal_from_context(default: Principal) -> Principal:
